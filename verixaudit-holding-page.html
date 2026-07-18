@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>verixAudit — AI-powered audit methodology for small practices</title>
+<meta name="description" content="verixAudit is an AI-assisted, ISA-aligned audit methodology platform built for small audit practices. Launching 2027. Join the pilot waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wdth,wght@62..125,600..900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1B2C; --ink-soft:#31435A; --paper:#F4F6F5; --card:#FFFFFF;
+    --line:#D8DFE2; --tick:#177453; --tick-soft:#E2F1EA; --mist:#9FB2C8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--ink); color:#fff;
+    font-family:'IBM Plex Sans',sans-serif;
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .wrap{width:100%;max-width:680px;margin:0 auto;padding:0 24px}
+
+  header{padding:28px 0}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:30px;height:30px;background:var(--tick);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .logo-mark svg{width:18px;height:18px}
+  .logo-name{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 118;font-weight:800;font-size:19px;letter-spacing:.4px}
+  .logo-sub{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:2.5px;color:var(--mist)}
+
+  main{flex:1;display:flex;align-items:center;padding:48px 0 64px}
+  .eyebrow{color:var(--tick);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+  h1{
+    font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112;
+    font-weight:800;font-size:clamp(34px,7vw,54px);line-height:1.06;margin-bottom:20px
+  }
+  h1 .tick-word{color:var(--tick)}
+  .sub{color:var(--mist);font-size:17px;line-height:1.55;max-width:52ch;margin-bottom:36px}
+  .sub strong{color:#fff;font-weight:600}
+
+  form{display:flex;gap:10px;max-width:460px;margin-bottom:14px;flex-wrap:wrap}
+  input[type=email]{
+    flex:1;min-width:220px;padding:13px 14px;font-size:15px;
+    font-family:'IBM Plex Sans',sans-serif;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:4px;outline:none
+  }
+  input[type=email]:focus{border-color:var(--tick);box-shadow:0 0 0 3px rgba(23,116,83,.35)}
+  button{
+    padding:13px 22px;font-size:13px;font-weight:600;letter-spacing:.5px;
+    font-family:'IBM Plex Mono',monospace;color:#fff;background:var(--tick);
+    border:none;border-radius:4px;cursor:pointer;text-transform:uppercase
+  }
+  button:hover{background:#135F44}
+  button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .form-note{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mist)}
+  .confirm{display:none;align-items:center;gap:9px;background:var(--tick-soft);color:var(--tick);
+    padding:13px 16px;border-radius:4px;font-size:14px;font-weight:600;max-width:460px}
+  .confirm svg{width:16px;height:16px;flex-shrink:0}
+
+  .ledger{margin-top:52px;border-top:1px solid rgba(216,223,226,.18);padding-top:22px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:560px}
+  .ledger div span{display:block}
+  .ledger .ref{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--tick);margin-bottom:5px}
+  .ledger .what{font-size:13px;color:var(--mist);line-height:1.45}
+
+  footer{padding:22px 0;border-top:1px solid rgba(216,223,226,.14)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer span,footer a{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px;color:var(--mist);text-decoration:none}
+  footer a:hover{color:#fff}
+
+  @media (max-width:520px){
+    .ledger{grid-template-columns:1fr;gap:14px}
+    form{flex-direction:column}
+    button{width:100%}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    main .wrap>*{animation:rise .5s ease both}
+    main .wrap>*:nth-child(2){animation-delay:.06s}
+    main .wrap>*:nth-child(3){animation-delay:.12s}
+    main .wrap>*:nth-child(4){animation-delay:.18s}
+    main .wrap>*:nth-child(6){animation-delay:.24s}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      </div>
+      <div>
+        <div class="logo-name">verixAudit</div>
+        <div class="logo-sub">AUDIT INTELLIGENCE PLATFORM</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="eyebrow mono">A-000 &middot; Pre-release &middot; Pilots open</p>
+    <h1>The audit file that <span class="tick-word">drafts itself.</span><br>You still sign it.</h1>
+    <p class="sub">verixAudit is an AI-powered, ISA-aligned audit methodology platform built for small practices — risk assessment, materiality, trial balance and completion in one place, with every AI draft logged and signed off. <strong>Launching 2027.</strong></p>
+
+    <!-- TODO before deploy: create a free Formspree form and replace YOUR_FORM_ID below -->
+    <form id="waitlist" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input type="email" name="email" required placeholder="you@yourpractice.co.uk" aria-label="Email address">
+      <button type="submit">Join the pilot waitlist</button>
+    </form>
+    <p class="form-note">No spam. One email when pilot places open.</p>
+    <div class="confirm" id="confirm" role="status">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      You're on the list. We'll be in touch when pilot places open.
+    </div>
+
+    <div class="ledger" aria-label="What verixAudit covers">
+      <div><span class="ref">B-200 &middot; ISA 315</span><span class="what">Assertion-level risk assessment with AI-drafted responses</span></div>
+      <div><span class="ref">A-200 &middot; ISA 320</span><span class="what">Trial balance from Excel, mapped and flagged against materiality</span></div>
+      <div><span class="ref">D-500 &middot; ISA 450</span><span class="what">Misstatement evaluation and completion, with a full AI audit trail</span></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 verixAudit &middot; Built by an auditor</span>
+    <a href="mailto:hello@verixaudit.com">hello@verixaudit.com</a>
+  </div>
+</footer>
+
+<script>
+  // Progressive enhancement: submit without leaving the page.
+  const form = document.getElementById('waitlist');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Adding you\u2026';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!res.ok) throw new Error();
+      form.style.display = 'none';
+      document.querySelector('.form-note').style.display = 'none';
+      document.getElementById('confirm').style.display = 'flex';
+    } catch {
+      btn.disabled = false; btn.textContent = 'Join the pilot waitlist';
+      alert('That didn\u2019t send. Check the address and try again, or email hello@verixaudit.com.');
+    }
+  });
+</script>
+</body>
+</html>
